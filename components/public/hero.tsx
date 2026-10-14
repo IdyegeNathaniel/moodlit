@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 const PublicHero: React.FC = () => {
 
   const router = useRouter()
+  
   return (
     <section className="relative w-full bg-cover py-20">
       <Image
@@ -29,7 +30,7 @@ const PublicHero: React.FC = () => {
           <h2 className="md:text-6xl text-3xl font-bold bg-linear-to-r from-coral-light to-coral-dark bg-clip-text text-transparent">
             How are you feeling today?{" "}
           </h2>
-          <p className="text-sm md:text-xl text-light">Let your mood pick the book, or go find one yourself</p>
+          <p className="text-sm md:text-xl text-light">Tell us how you're feeling, or search for a story that speaks to you.</p>
         </div>
 
         <div className="py-10 md:py-0">

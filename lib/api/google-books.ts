@@ -1,17 +1,10 @@
+import axios from "axios";
 
 
 const GOOGLE_BOOKS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_BOOKS_API_KEY; 
 const BASE_URL = "https://www.googleapis.com/books/v1"
 
-export const api = {
-  get: async (endpoint: string) => {
-    const url = `${BASE_URL}${endpoint}`;
-    const response = await fetch(url);
-    
-    if (!response.ok) {
-      throw new Error(`API error: ${response.status}`);
-    }
-    
-    return response.json();
-  }
-}
+export const api = axios.create({
+  baseURL: BASE_URL,
+  params: GOOGLE_BOOKS_API_KEY ? { key: GOOGLE_BOOKS_API_KEY } : {},
+})

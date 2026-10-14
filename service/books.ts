@@ -6,7 +6,12 @@ export const getBooks = async (query: string): Promise<GoogleBooksResponse> => {
     if(!query.trim()){
         return { items: [], totalItems: 0 }
     }
-    const { data } = await api.get(`/volumes?q=${encodeURIComponent(query)}&maxResults=20`);
+    const { data } = await api.get("/volumes", {
+        params: {
+            q: query,
+            maxResults: 20,
+        },
+    });
 
     return data
 }

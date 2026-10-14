@@ -13,7 +13,7 @@ const NavBar: React.FC = () => {
   const menuRef = useClickOutside(() => setShowOptions(false));
 
   return (
-    <nav className="w-full h-20 top-0 sticky z-20 bg-white/5 backdrop-blur-md flex justify-between items-center px-5 py-4 border-b-2 border-gray-200">
+    <nav className="w-full h-20 top-0 sticky z-20 bg-white flex justify-between items-center px-5 py-4 border-b-2 border-gray-200">
       
       <Link href="/" className="flex shrink-0 items-center gap-3">
         <BookOpen size={32} color="#6B4E71" strokeWidth={2} />

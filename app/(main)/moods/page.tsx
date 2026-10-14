@@ -2,9 +2,7 @@
 
 import { Clock, Sparkles, TrendingUp } from "lucide-react";
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
 import MoodSelector from "@/components/moods/MoodSelector";
-import EmptyShelf from "@/components/shelves/EmptyShelf";
 
 const getGreetings = () => {
   const hour = new Date().getHours();
@@ -19,10 +17,8 @@ const getGreetings = () => {
   }
 };
 
-
 export default function MoodsPage() {
   const [greeting, setGreeting] = useState(getGreetings);
-  // const [activeTab, setActiveTab] = useState<string>("Moods");
 
   const TextStyle = {
     background: "linear-gradient(135deg, #6B4E71 0%, #E8927C 100%)",
@@ -40,7 +36,6 @@ export default function MoodsPage() {
   return (
     <section className="w-full min-h-50 py-10">
       <div className="w-full md:max-w-7xl flex flex-col items-center justify-center mx-auto">
-
         <div className="bg-linear-150 from-gray-200 to-gray-100 flex items-center rounded-full px-4 py-2 mb-3 border border-border-light">
           <Sparkles className="w-4 h-4 mr-2 text-plum" />
           <p className="text-sm text-plum">Find your perfect read</p>
@@ -61,40 +56,7 @@ export default function MoodsPage() {
         <>
           <MoodSelector />
         </>
-
-        {/* TABS */}
-
-        {/* <div className="w-full my-12 flex flex-col items-center space-y-7">
-          <motion.div
-            animate={{}}
-            className="w-full flex items-center justify-center gap-10 "
-          >
-            {Tabs.map((tab) => (
-              <div
-                className={`flex items-center justify-center text-sm md:text-base text-light-muted font-medium gap-2 cursor-pointer pb-2 ${activeTab === tab.name ? "text-plum border-plum border-b-2" : ""}`}
-                onClick={() => setActiveTab(tab.name)}
-                key={tab.name}
-              >
-                <span>{tab.icon}</span>
-                {tab.name}
-              </div>
-            ))}
-          </motion.div>
-        </div>
-
-        {activeTab === "Moods" ? (
-          // MOODS
-          <>
-            <MoodSelector />
-          </>
-        ) : activeTab === "Trending" ? (
-          <EmptyShelf activeTab={activeTab} />
-        ) : (
-          <EmptyShelf activeTab={activeTab} />
-        )} */}
-        
       </div>
-      
     </section>
   );
 }
