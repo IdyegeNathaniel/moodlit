@@ -1,3 +1,4 @@
+
 "use client";
 
 import BookResultCard from "@/components/books/BookResultcard";
@@ -5,12 +6,11 @@ import { PageShell } from "@/components/shared/sharedUi";
 import { Button } from "@/components/ui/button";
 import { moods } from "@/Const";
 import { useBooks } from "@/hooks/useBooks";
-import { Skeleton } from "@/components/ui/skeleton";
 import NoBook from "@/app/assets/images/no-book.png";
+import ReadingLoader from "@/components/shared/ReadingLoader";
 
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
-//import { MOCK_DATA_MOODS } from "./data";
 
 export default function MoodRecommendation() {
   const router = useRouter();
@@ -20,7 +20,7 @@ export default function MoodRecommendation() {
     ? params.moodId[0]
     : params.moodId;
 
-  const mood = moods.find((item) => item.id === params.moodId);
+  const mood = moods.find((item) => item.id === moodId);
 
   const { data, isLoading, isError, isFetching, refetch } = useBooks(
     mood?.query ?? "",
@@ -28,8 +28,6 @@ export default function MoodRecommendation() {
   );
 
   const books = data?.items ?? [];
-
-  //const books = MOCK_DATA_MOODS
 
   if (!mood) {
     return (
@@ -49,21 +47,7 @@ export default function MoodRecommendation() {
     <PageShell mood={mood} title={mood.name} subtitle={mood.description}>
       {/* LOADING */}
       {isLoading && (
-        <div
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 mb-5"
-          aria-label="Loading book recommendations"
-        >
-          {Array.from({ length: 8 }).map((_, index) => (
-            <div key={index} className="space-y-3">
-              <Skeleton className="w-full aspect-2/3" />
-
-              <div className="space-y-2">
-                <Skeleton className="h-4 w-4/5" />
-                <Skeleton className="h-4 w-3/5" />
-              </div>
-            </div>
-          ))}
-        </div>
+        <ReadingLoader label="Finding books that match your mood..." />
       )}
 
       {/* ERROR */}
@@ -115,10 +99,13 @@ export default function MoodRecommendation() {
       {/* RECOMMENDATIONS */}
       {!isLoading && !isError && books.length > 0 && (
         <section aria-label={`${mood.name} book recommendations`}>
-          <div className="flex items-center justify-between mb-5">
-            <p className="text-sm text-light-muted">
+          <div className="mb-6 flex items-end justify-between gap-4 border-b border-border-light pb-5">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-plum">Curated for you</p>
+              <p className="mt-1 text-sm text-light-muted">
               {books.length} {books.length === 1 ? "book" : "books"} found
-            </p>
+              </p>
+            </div>
 
             {isFetching && (
               <span className="text-xs text-light-muted">
@@ -127,7 +114,7 @@ export default function MoodRecommendation() {
             )}
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-5">
             {books.map((book) => (
               <BookResultCard key={book.id} book={book} />
             ))}

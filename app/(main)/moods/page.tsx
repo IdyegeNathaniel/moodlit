@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Clock, Sparkles, TrendingUp } from "lucide-react";
@@ -48,7 +49,7 @@ export default function MoodsPage() {
             </span>
           </h2>
           <p className="max-w-[250px] md:max-w-full text-sm md:text-xl text-light-muted my-0 mx-auto">
-            Discover your next favourite book based on how you're feeling right
+            Discover your next favourite book based on how you&apos;re feeling right
             now
           </p>
         </div>

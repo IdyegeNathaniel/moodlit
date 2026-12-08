@@ -1,7 +1,7 @@
+
 "use client";
 
 import BookSearch from "@/components/books/BookSearch";
-import { useEffect, useState } from "react";
 
 const getTimings = () => {
   const hour = new Date().getHours();
@@ -15,7 +15,7 @@ const getTimings = () => {
 
   if (hour >= 12 && hour < 17) {
     return {
-      title: "Whatever the mood, there’s a story for it.",
+      title: "Whatever the mood, there's a story for it.",
       subtitle: "Take a little break and find your next read.",
     };
   }
@@ -28,7 +28,7 @@ const getTimings = () => {
   }
 
   return {
-    title: "Still up? There’s a story waiting for you. 🌙",
+    title: "Still up? There's a story waiting for you. 🌙",
     subtitle: "Find something to keep you company tonight.",
   };
 };

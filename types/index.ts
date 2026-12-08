@@ -1,12 +1,12 @@
 
 
+
 export interface MoodTypes {
   id: string;
   icon: string;
   name: string;
   description: string;
   color: string;
-  books: number;
   query: string;
 }
 

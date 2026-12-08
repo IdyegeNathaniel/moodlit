@@ -1,3 +1,4 @@
+
 import React from "react";
 
 const Footer: React.FC = () => {
@@ -10,9 +11,7 @@ const Footer: React.FC = () => {
             MoodLit
           </h2>
           <p className="max-w-72 text-sm leading-relaxed ">
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Adipisci
-            necessitatibus aspernatur veritatis tenetur voluptatibus illum
-            deleniti praesentium ipsam eius sunt. 
+            Find your next read based on how you feel, one mood and one page at a time.
           </p>
         </div>
 
@@ -32,7 +31,7 @@ const Footer: React.FC = () => {
           <ul className="flex flex-col gap-2 text-sm text-plum-light">
             <li>+234 801 234 5678</li>
             <li>hello@Moodlit.com</li>
-            <li>123 Taste Blvd, Lagos, Nigeriat</li>
+            <li>Lagos, Nigeria</li>
           </ul>
         </div>
 

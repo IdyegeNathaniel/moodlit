@@ -35,7 +35,7 @@ const AuthForm: React.FC<{ mode: "signup" | "signin" }> = ({ mode }) => {
 
         {/* RIGHT CONTAINER */}
         <div className="relative h-full overflow-y-auto">
-          <div className="min-h-full flex flex-col gap-3 items-center py-10 md:py-12 px-6 md:px-10">
+          <div className="min-h-full flex flex-col gap-3 items-center justify-center py-10 md:py-12 px-6 md:px-10">
           <div className="absolute top-6 left-6 md:top-10 md:left-10">
             <Button
               size="sm"

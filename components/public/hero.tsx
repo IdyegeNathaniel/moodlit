@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import HeroImage from "@/public/images/books-collage.png";
-import HeroIcon from "@/public/svg/Reader.svg";
+//import HeroIcon from "@/public/svg/Reader.svg";
+import readingPanda from "@/public/images/Reading-panda.gif";
+
 import { Button } from "../ui/button";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 const PublicHero: React.FC = () => {
@@ -35,7 +36,7 @@ const PublicHero: React.FC = () => {
 
         <div className="py-10 md:py-0">
           <Image
-            src={HeroIcon}
+            src={readingPanda}
             width={100}
             height={100}
             className="w-80 "

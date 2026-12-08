@@ -3,45 +3,19 @@
 import { BookOpen } from "lucide-react";
 
 interface BookCardProps {
-  mood: {
-    id: string;
-    name: string;
-    description: string;
-    icon: React.ReactNode;
-    color: string;
-    books: number;
-  };
-  onClick?: () => void; 
+  mood: { id: string; name: string; description: string; icon: React.ReactNode; color: string };
+  bookCount?: number;
+  isCountLoading?: boolean;
+  onClick?: () => void;
 }
 
-const BookCard = ({ mood, onClick }: BookCardProps) => {
-  return (
-    <div
-      onClick={onClick}
-      className="bg-bg-light border border-border-light rounded-2xl shadow-md hover:shadow-lg transition-all duration-500 p-8 cursor-pointer group"
-      onMouseEnter={(e) => (e.currentTarget.style.borderColor = mood.color)}
-      onMouseLeave={(e) => (e.currentTarget.style.borderColor = "")}
-    >
-      <div className="items-center space-y-3">
-        <div className="text-5xl group-hover:scale-105 transition duration-300">
-          {mood.icon}
-        </div>
-        <h2 className="font-bold text-2xl mt-4">{mood.name}</h2>
-        <p className="text-light-muted mb-3">{mood.description}</p>
-
-        <div className="flex justify-between items-center">
-          <span className="inline-flex items-center gap-2 bg-gray-200 text-light-muted rounded-full py-1.5 px-4 text-sm">
-            <BookOpen size={14} />
-            {mood.books} books
-          </span>
-          <span
-            className="opacity-0 group-hover:opacity-100 w-2 h-2 rounded-xl z-1  transition-colors duration-300"
-            style={{ backgroundColor: mood.color }}
-          />
-        </div>
-      </div>
-    </div>
-  );
-};
+const BookCard = ({ mood, bookCount, isCountLoading, onClick }: BookCardProps) => (
+  <button type="button" onClick={onClick} className="group flex h-full min-h-64 w-full flex-col rounded-2xl border border-border-light bg-bg-light p-7 text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-plum/40" onMouseEnter={(event) => { event.currentTarget.style.borderColor = mood.color; }} onMouseLeave={(event) => { event.currentTarget.style.borderColor = ""; }}>
+    <span className="flex h-14 w-14 items-center justify-center text-5xl transition-transform duration-300 group-hover:scale-105">{mood.icon}</span>
+    <h2 className="mt-6 min-h-14 text-xl font-bold leading-tight md:text-2xl">{mood.name}</h2>
+    <p className="mt-3 min-h-12 text-sm leading-relaxed text-light-muted">{mood.description}</p>
+    <span className="mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-gray-200 px-4 py-1.5 text-sm text-light-muted"><BookOpen size={14} />{isCountLoading ? "Loading books..." : `${(bookCount ?? 0).toLocaleString()} ${bookCount === 1 ? "book" : "books"}`}</span>
+  </button>
+);
 
 export default BookCard;

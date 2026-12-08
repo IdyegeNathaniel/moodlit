@@ -14,7 +14,7 @@ const Cta = () => {
             Join thousands of readers discovering books that match their mood
           </p>
           <Button asChild className="cursor-pointer" size={"xl"}>
-            <Link href={"/book"}>Get Started Free</Link>
+            <Link href={"/sign-in"}>Get Started Free</Link>
           </Button>
         </div>
     </>

@@ -1,3 +1,4 @@
+
 import { Activity, Brain, BrainCircuit, CloudOff, Compass, Frown, LibraryBig, Megaphone, ThumbsDown } from "lucide-react";
 import { FeaturesTypes, MoodTypes, ProblemTypes } from "./types";
 
@@ -8,7 +9,6 @@ export const moods: MoodTypes[] = [
     name: "Cozy & Comforting",
     description: "Warm, gentle reads that feel like a hug",
     color: "#D4A574",
-    books: 342,
     query: "cozy comfort fiction",
   },
   {
@@ -17,7 +17,6 @@ export const moods: MoodTypes[] = [
     name: "Dark & Intense",
     description: "Gripping, complex, emotionally heavy",
     color: "#6B5B95",
-    books: 289,
     query: "dark psychological thriller",
   },
   {
@@ -26,7 +25,6 @@ export const moods: MoodTypes[] = [
     name: "Light & Funny",
     description: "Fun, upbeat, makes you smile",
     color: "#F9D77E",
-    books: 412,
     query: "humor lighthearted fiction",
   },
   {
@@ -35,7 +33,6 @@ export const moods: MoodTypes[] = [
     name: "Thought-Provoking",
     description: "Deep, philosophical, mind-expanding",
     color: "#5B8A72",
-    books: 356,
     query: "philosophical mind-expanding fiction",
   },
   {
@@ -44,7 +41,6 @@ export const moods: MoodTypes[] = [
     name: "Adventurous",
     description: "Epic journeys and thrilling quests",
     color: "#E07A5F",
-    books: 298,
     query: "adventure fantasy epic quest",
   },
   {
@@ -53,7 +49,6 @@ export const moods: MoodTypes[] = [
     name: "Romantic",
     description: "Heartfelt, passionate love stories",
     color: "#C97B84",
-    books: 387,
     query: "romance novel love story",
   },
 ];
