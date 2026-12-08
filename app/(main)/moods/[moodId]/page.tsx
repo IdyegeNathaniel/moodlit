@@ -76,7 +76,9 @@ export default function MoodRecommendation() {
           <Image
             src={NoBook}
             width={280}
-            height={80}
+            height={280}
+            sizes="(max-width: 768px) 208px, 256px"
+            quality={70}
             alt="No books found"
             className="w-52 h-52 md:w-64 md:h-64 object-contain"
           />

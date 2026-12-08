@@ -7,7 +7,7 @@ const EmptyShelf: React.FC<{activeTab: string}> = ({ activeTab }) => {
       <p className="text-sm md:text-base text-center font-bold">
         {activeTab === "Trending" ? "No trending books" : "No recent books"}
       </p>
-      <Image src={NoBook} width={300} height={10} alt="no-books" />
+      <Image src={NoBook} width={280} height={280} sizes="(max-width: 640px) 220px, 280px" quality={70} alt="No books in this shelf" />
     </div>
   );
 };

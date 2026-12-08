@@ -29,6 +29,8 @@ const AuthForm: React.FC<{ mode: "signup" | "signin" }> = ({ mode }) => {
             className="object-cover"
             fill
             priority
+            quality={70}
+            sizes="(max-width: 768px) 0px, 50vw"
             alt="moodlit-Onboarding"
           />
         </div>

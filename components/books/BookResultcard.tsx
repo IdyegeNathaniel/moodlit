@@ -43,7 +43,8 @@ const BookResultCard = ({ book, onClick }: BookResultCardProps) => {
             src={thumbnail}
             alt={`Cover of ${title}`}
             fill
-            sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            sizes="(max-width: 640px) 120px, 160px"
+            quality={60}
             className="object-cover"
           />
         ) : (

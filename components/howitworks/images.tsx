@@ -18,8 +18,10 @@ const ImagePanel: React.FC<{ src: string; alt: string; step: string }> = ({ src,
 
       {/* Image */}
       <Image
-      width={500}
+        width={500}
         height={500}
+        quality={70}
+        sizes="(max-width: 768px) 100vw, 50vw"
         src={src}
         alt={alt}
         className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-105"

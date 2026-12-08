@@ -19,7 +19,8 @@ const PublicHero: React.FC = () => {
         alt="Hero background"
         fill
         priority
-        quality={80}
+        quality={60}
+        sizes="100vw"
         className="object-cover"
         style={{ objectPosition: "center 20%" }}
       />
@@ -37,9 +38,11 @@ const PublicHero: React.FC = () => {
         <div className="py-10 md:py-0">
           <Image
             src={readingPanda}
-            width={100}
-            height={100}
-            className="w-80 "
+            width={320}
+            height={320}
+            sizes="(max-width: 768px) 240px, 320px"
+            quality={60}
+            className="h-auto w-60 md:w-80"
             alt="Hero-Icon"
             priority
           />
