@@ -3,6 +3,8 @@
 
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 
 @theme{
     --font-outfit: 'Outfit', sans-serif;
@@ -22,6 +24,7 @@
     --color-dark-card: #1E293B;
     --color-dark-muted: #1E88E5;
     --color-border-dark: #334155;
+    --color-bg-light: #FFFFFF;
 
     /* RESPONSE */
     --success: #9CAF88;
@@ -48,6 +51,58 @@
 
 body{
     background-color: #F3F4F6;
+    color: #1f2937;
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+:root {
+    --mood-hero-surface: #ffffff;
+}
+
+.dark body {
+    background-color: #0f172a;
+    color: #e5e7eb;
+}
+
+.dark {
+    --mood-hero-surface: #1e293b;
+}
+
+.dark .bg-white,
+.dark .bg-bg-light {
+    background-color: #1e293b;
+}
+
+.dark .bg-neutral-100 {
+    background-color: #111827;
+}
+
+.dark .bg-neutral-200 {
+    background-color: #1e293b;
+}
+
+.dark .bg-gray-100,
+.dark .bg-gray-200 {
+    background-color: #334155;
+}
+
+.dark .border-gray-200,
+.dark .border-border-light,
+.dark .border-neutral-300 {
+    border-color: #334155;
+}
+
+.dark .text-gray-400,
+.dark .text-neutral-400,
+.dark .text-neutral-500,
+.dark .text-light-muted {
+    color: #aab4c2;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+    color: #f8fafc;
 }
 
 ::-webkit-scrollbar {

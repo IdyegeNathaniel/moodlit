@@ -16,14 +16,14 @@ interface PageShellProps {
 }
 
 export const PageShell = ({ mood, title, subtitle, children }: PageShellProps) => (
-  <main className="min-h-screen w-full bg-[#f7f4f7] pb-16">
+  <main className="min-h-screen w-full bg-[#f7f4f7] pb-16 dark:bg-slate-950">
     <div className="mx-auto w-full max-w-6xl px-4 md:px-6">
       <button className="flex items-center gap-1.5 py-6 text-sm font-medium text-light-muted transition-colors hover:text-plum" onClick={() => window.history.back()}>
         <ChevronLeft className="h-5 w-5" />
         Back to moods
       </button>
 
-      <header className="relative isolate overflow-hidden rounded-3xl border border-white/70 px-6 py-10 shadow-sm md:px-12 md:py-14" style={{ background: `linear-gradient(120deg, ${mood?.color ?? "#6B4E71"}28 0%, #ffffff 62%)` }}>
+      <header className="relative isolate overflow-hidden rounded-3xl border border-white/70 px-6 py-10 shadow-sm md:px-12 md:py-14" style={{ background: `linear-gradient(120deg, ${mood?.color ?? "#6B4E71"}28 0%, var(--mood-hero-surface) 62%)` }}>
         <div className="absolute -right-16 -top-20 -z-10 h-56 w-56 rounded-full opacity-20 blur-3xl" style={{ backgroundColor: mood?.color ?? "#6B4E71" }} />
         <div className="flex max-w-2xl flex-col items-start gap-5">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/75 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-plum shadow-sm">
